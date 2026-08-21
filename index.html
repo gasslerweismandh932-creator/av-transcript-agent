@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音视频转录整理 Agent · 小D</title>
+  <meta name="description" content="音视频转录整理 Agent（小D）展示页：接收播客/视频/会议录音，自动转录整理成分享式提纯稿并交付飞书文档链接。纯静态演示，不接真实系统。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <span class="brand">🎙️ 音视频转录整理 Agent</span>
+      <div class="nav-links">
+        <a href="#workflow">工作流</a>
+        <a href="#spec">规范与边界</a>
+        <a href="#case">真实案例</a>
+        <a href="#demo" class="btn btn-small">体验 Demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">纯静态演示页 · 不接真实系统 · 无 API · 无密钥</div>
+    <h1>把「链接 / 录音」变成<br>可直接分享的<span class="accent">提纯稿</span></h1>
+    <p class="hero-sub">
+      播客、B站 / YouTube 视频、会议录音、本地音频 —— 自动下载、转录、清洗、分段，
+      保留关键案例、数字与原话，交付一份飞书文档链接。
+    </p>
+    <div class="hero-cta">
+      <a href="#demo" class="btn btn-primary">▶ 体验 Demo</a>
+      <a href="#workflow" class="btn btn-ghost">查看工作流</a>
+    </div>
+    <div class="hero-meta">
+      <span>岗位：音视频转录整理助理（小D）</span>
+      <span>运行平台：Hermes（m-agent）</span>
+      <span>交付物：飞书文档链接</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 输入与输出 -->
+    <section class="section">
+      <h2>它接收什么，交付什么</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>📥 输入</h3>
+          <ul class="check-list">
+            <li><b>公开播客链接</b> — 小宇宙分享链接（URL）</li>
+            <li><b>公开视频链接</b> — B站 / YouTube / 抖音（URL）</li>
+            <li><b>飞书妙记 / 会议录音</b> — 会议 ID 或妙记链接（需飞书权限）</li>
+            <li><b>本地音频文件</b> — .mp3 / .m4a / .wav（本机路径）</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📤 输出</h3>
+          <p class="lead">飞书文档链接（分享式提纯稿）</p>
+          <ul class="check-list">
+            <li>无时间戳、无说话人标签</li>
+            <li>不是摘要要点：保留案例、数字、原话</li>
+            <li>按主题分段，每个标题来自真实内容</li>
+            <li>ASR 错词已修正，专有名词有核对</li>
+            <li>文档目录可用、用户有访问权限</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 工作流 -->
+    <section class="section" id="workflow">
+      <h2>10 步工作流</h2>
+      <p class="section-sub">遵循 RFC2119 规范：MUST 必须执行 / SHOULD 通常执行 / MAY 可选执行</p>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- 规范与边界 -->
+    <section class="section" id="spec">
+      <h2>能力规范与边界</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>✅ 成功标准</h3>
+          <ul class="check-list">
+            <li>底稿覆盖源时长 ≥ 90%，错字 ≤ 20 处</li>
+            <li>交付文本无时间戳、无说话人标签</li>
+            <li>保留关键案例、数字与原话，非摘要式要点</li>
+            <li>标题真实、与段落内容对应，无空泛标题</li>
+            <li>飞书文档已创建，分享链接对目标用户有效</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🚫 四不做（边界）</h3>
+          <ul class="check-list danger">
+            <li>不绕过访问控制下载付费 / 私密内容</li>
+            <li>不做多语言翻译（只做中文整理）</li>
+            <li>不做摘要式要点（交付提纯稿，不是三句话总结）</li>
+            <li>不负责发布或传播原始音视频</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🤝 人工兜底（以下情况必须暂停，交给人确认）</h3>
+        <div class="tags">
+          <span>输入有歧义</span>
+          <span>链接无法访问且已有访问方式不可用</span>
+          <span>下载 / 转录多次失败</span>
+          <span>专有名词无法确认</span>
+          <span>飞书权限授予失败</span>
+          <span>范围外请求</span>
+          <span>质量手段用尽</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 真实案例 -->
+    <section class="section" id="case">
+      <h2>真实案例</h2>
+      <p class="section-sub">样例来自公开 B 站视频，2026-08-07 实际运行产出（已获公开传播许可的内容形态：去时间戳提纯稿）</p>
+      <div class="card case-card">
+        <div class="case-head">
+          <span class="case-title">【反向旅行】11 块钱一套房？在乳山读懂《瓦尔登湖》（提纯稿）</span>
+          <span class="case-meta">来源：B站 · 时长 16:47 · faster-whisper medium</span>
+        </div>
+        <div class="case-body">
+          <h4>一、开场：一座"鬼城"的谜题</h4>
+          <p>反向旅行第二期，这里是乳山——被称为"山东鬼城"，马路上没有人很正常。这里曾出过离谱新闻：<b>11 块钱买走一套 42 平方的商品房</b>，是真的。</p>
+          <h4>三、第一顿饭：满洲大娘的饺子</h4>
+          <p>……打车去市中心，人依然很少——"冬天的话，鬼都没有"。</p>
+          <h4>四、租房探访：三套房的"猜价格"游戏</h4>
+          <p>1. <b>公寓型小房</b>：2300 元/年——"哪怕在我们老家村里，也几乎找不到这样的价格"</p>
+          <p class="case-note">共 15 个真实标题段落；无时间戳；保留数字、原话、人名。</p>
+        </div>
+      </div>
+      <p class="muted small">运行证据：本机产出文件含时间戳（2026-08-07 ~ 08-09 共 8+ 份提纯稿）；飞书文档创建链路已用 bot 身份实测通过（创建 → 授权 → 组织内分享 → 读回验证）。</p>
+    </section>
+
+    <!-- 模拟体验 -->
+    <section class="section section-demo" id="demo">
+      <h2>体验 Demo</h2>
+      <p class="section-sub">⚠️ 演示模式：以下效果为前端模拟，不访问任何真实链接、不调用任何 API、不创建真实文档、不收集任何数据。</p>
+      <div class="demo-wrap">
+        <div class="demo-input">
+          <input id="demo-url" type="text" placeholder="粘贴一个链接试试：B站 / YouTube / 小宇宙 / 抖音，或本地 .mp3 路径">
+          <button id="demo-start" class="btn btn-primary">开始整理</button>
+        </div>
+        <div class="demo-source" id="demo-source">—</div>
+        <div class="demo-console" id="demo-console">
+          <div class="console-line muted">等待输入…（演示不会真的请求网络）</div>
+        </div>
+        <div class="progress hidden" id="demo-progress"><div class="progress-bar" id="demo-progress-bar"></div></div>
+        <div class="demo-result hidden" id="demo-result">
+          <h3>✅ 交付：飞书文档链接（演示）</h3>
+          <p class="muted">标题：乳山反向旅行-瓦尔登湖（提纯稿）· 组织内可阅读 · 16:47 · 2026-08-07</p>
+          <button class="btn btn-ghost" id="demo-open-doc">查看演示文档</button>
+          <button class="btn btn-ghost" id="demo-reset">重置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 如何使用 -->
+    <section class="section" id="usage">
+      <h2>如何使用</h2>
+      <p class="section-sub">目前仅对授权账号开放（通过飞书私聊 / 群聊 @ 音视频转录 m-agent 触发）</p>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><p>在飞书找到 m-agent，发送链接或本地音频路径</p></div>
+        <div class="step"><span class="step-num">2</span><p>Agent 先回复执行计划，确认后开始</p></div>
+        <div class="step"><span class="step-num">3</span><p>自动下载 → 转录 → 清洗 → 分段 → 自检</p></div>
+        <div class="step"><span class="step-num">4</span><p>收到飞书文档链接，打开即读</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><b>数据与安全声明</b>：本页面是纯静态展示，所有运行效果均为前端模拟。页面不收集访客数据、不调用任何 API、不包含任何密钥，也不会创建真实飞书文档或触达 Agent 运行环境。</p>
+    <p class="muted small">音视频转录整理 Agent（小D） · 岗位规范见项目文件 01-岗位卡 / 02-工作流程 / 04-Profile</p>
+  </footer>
+
+  <div class="toast hidden" id="demo-toast">演示模式：未创建真实飞书文档，本页不接任何真实系统</div>
+  <script src="app.js"></script>
+</body>
+</html>
